@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Bakery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ff4d79; --bg: #f8f9fa; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: var(--bg); }
+        
+        header { 
+            background: linear-gradient(135deg, #ff4d79, #ff8fab); 
+            color: white; padding: 30px 15px; text-align: center;
+            border-bottom-left-radius: 30px; border-bottom-right-radius: 30px;
+        }
+
+        /* লোগো সেকশন */
+        .main-logo-section {
+            text-align: center;
+            padding: 20px 0;
+            background: white;
+            width: 100%;
+        }
+        .main-logo-section img {
+            width: 200px;
+            height: auto;
+            display: inline-block;
+        }
+
+        /* কার্ড লেআউট (এক লাইনে ২টা) */
+        .cake-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px; padding: 15px;
+        }
+        .cake-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            display: flex; flex-direction: column; border: 1px solid #eee;
+        }
+        .cake-card img {
+            width: 90%; height: 160px; object-fit: cover;
+            margin: 10px auto; border-radius: 15px;
+            cursor: pointer;
+        }
+        .info { padding: 10px; text-align: center; }
+        .info h3 { font-size: 14px; margin: 5px 0; color: #333; }
+        .price { color: var(--primary); font-weight: bold; font-size: 16px; margin-bottom: 8px; }
+        .messenger-btn {
+            display: block; background: var(--primary);
+            color: white !important; text-decoration: none;
+            padding: 10px; border-radius: 50px; font-size: 12px;
+            font-weight: bold; margin-top: auto;
+        }
+
+        /* পপ-আপ ও জুম */
+        .modal {
+            display: none; position: fixed; z-index: 1000;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+        .modal img {
+            margin: auto; display: block;
+            width: 100%; max-width: 100%; max-height: 90%;
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            touch-action: pinch-zoom;
+        }
+        .close {
+            position: absolute; top: 20px; right: 30px;
+            color: white; font-size: 40px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1> delicious cake houseツ 🍰 Make By Yeanti</h1>
+    <p>আপনার মুহূর্তগুলোকে আরো মিষ্টি করতে এখনি অর্ডার করুন😇
+     </p>
+</header>
+
+<div class="main-logo-section">
+    <img src="https://i.postimg.cc/HkMsP7cn/o-bg-remover-gen-2q-Wya-Fjq-Qu-Y8AJrz0r-MWOWPu4UT.png" alt="Delicious Cake House Logo">
+</div>
+
+<div id="myModal" class="modal">
+  <span class="close">&times;</span>
+  <img id="img01">
+</div>
+
+<div class="cake-container">
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/HW67t8FC/FB-IMG-1771073962413.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/qqNBwqCp/1771074341676.png" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ১১০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://i.ibb.co.com/RpYPVrcm/FB-IMG-1770979041619.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/zfDyWJpv/FB-IMG-1771073965708.jpg" alt="Cake">
+        <div class="info">
+            <h3>চকলেট কেক</h3>
+            <p class="price">৳ ৮৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/LXY6Bh10/FB-IMG-1771073986982.jpg" alt="Cake">
+        <div class="info">
+            <h3>স্ট্রবেরি কেক</h3>
+            <p class="price">৳৭০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/L5kSNP6y/FB-IMG-1771074025456.jpg alt="Cake">
+        <div class="info">
+            <h3>অরেঞ্জ কেক</h3>
+            <p class="price">৳ ৭০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/B6GwNV8Y/FB-IMG-1771073973998.jpg" alt="Cake">
+        <div class="info">
+            <h3>চকলেট কেক/ ৪টি কাপকেক</h3>
+            <p class="price">৳ ১১০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/76DmSJd8/1771074225789.png" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ১১০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/0Q80zRK6/1771074517562.png" alt="Cake">
+        <div class="info">
+            <h3>চকলেট কেক</h3>
+            <p class="price">৳ ৮৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/52gwDKkr/1771074477836.png" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/NjdHd9Kv/FB-IMG-1771074080862.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div><div class="cake-card">
+        <img src="https://i.postimg.cc/X7VqtNSg/FB-IMG-1771074043694.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/59PWNfQ4/FB-IMG-1771074036868.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/LXHG2WH7/FB-IMG-1771074032751.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৭২০ </p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/gkf5njzb/FB-IMG-1771074021511.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/nzRSZcSC/FB-IMG-1771074014682.jpg" alt="Cake">
+        <div class="info">
+            <h3>স্ট্রবেরি কেক</h3>
+            <p class="price">৳ ১০০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/fRcHyvqq/FB-IMG-1771074003603.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/P5RgbyQr/FB-IMG-1771073969406.jpg" alt="Cake">
+        <div class="info">
+            <h3>চকলেট কেক</h3>
+            <p class="price">৳ ৮৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/y8DHdk0K/1771125385300.png" alt="Cake">
+        <div class="info">
+            <h3>স্ট্রবেরি কেক</h3>
+            <p class="price">৳ ৭০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/sXrdwmqP/1771125337726.png" alt="Cake">
+        <div class="info">
+            <h3>স্ট্রবেরি কেক</h3>
+            <p class="price">৳৭৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/mkmvZsDS/FB-IMG-1771125234983.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/NfP3WBSS/FB-IMG-1771125229333.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/NfP3WBSS/FB-IMG-1771125229333.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/W4cHv38t/FB-IMG-1771125225648.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৭০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/vTK0SHTX/FB-IMG-1771125219900.jpg" alt="Cake">
+        <div class="info">
+            <h3>বানানা কেক</h3>
+            <p class="price">৳৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/X7T2fJTZ/FB-IMG-1771125201374.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/Tw70pYrz/FB-IMG-1771125197136.jpg" alt="Cake">
+        <div class="info">
+            <h3>চকলেট কেক</h3>
+            <p class="price">৳ ৯০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/MZLtwHZh/FB-IMG-1771125190229.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৯০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/13GKDKGd/FB-IMG-1771125181762.jpg" alt="Cake">
+        <div class="info">
+            <h3>বানানা কেক</h3>
+            <p class="price">৳ ৭০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/05h3fcS1/FB-IMG-1771125161092.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/T15V1j2q/FB-IMG-1771125164563.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/HLH1t3f7/FB-IMG-1771125145183.jpg" alt="Cake">
+        <div class="info">
+            <h3>বানানা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/502chy9j/FB-IMG-1771125141195.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/nV58Wn66/FB-IMG-1771125132610.jpg" alt="Cake">
+        <div class="info">
+            <h3>Caramel pudding </h3>
+            <p class="price"> ১পিস ৮০৳ </p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/Bn9rqMQS/FB-IMG-1771125124532.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক </h3>
+            <p class="price">৳ ৬০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/43wqQG6j/FB-IMG-1771125110633.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/wMRrzsC9/FB-IMG-1771125106194.jpg" alt="Cake">
+        <div class="info">
+            <h3>কাপ কেক</h3>
+            <p class="price">১পিস ৫০৳</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/zD9zgwXj/FB-IMG-1771125093768.jpg" alt="Cake">
+        <div class="info">
+            <h3>চকলেট কেক</h3>
+            <p class="price">৳৯০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/pdGxXz69/FB-IMG-1771125089778.jpg" alt="Cake">
+        <div class="info">
+            <h3>চকলেট কেক</h3>
+            <p class="price">৳ ৯০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/6qRN0S52/FB-IMG-1771125084967.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/NFLKjQ4n/FB-IMG-1771128483152.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ১২০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/MZrcrjZj/FB-IMG-1771128466034.jpg" alt="Cake">
+        <div class="info">
+            <h3>চকলেট কেক</h3>
+            <p class="price">৳ ৯২০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/4NDYXk9x/FB-IMG-1771128442651.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/ZqcnPWDT/FB-IMG-1771128432071.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/mDprq0sJ/FB-IMG-1771128426405.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/XqTYNdXB/FB-IMG-1771128335509.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/K8h8dP64/FB-IMG-1771128329612.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/ZqTKqTYs/FB-IMG-1771128311334.jpg" alt="Cake">
+        <div class="info">
+            <h3>অরেঞ্জ কেক</h3>
+            <p class="price">৳ ৭০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/8crTYcwL/FB-IMG-1771128300482.jpg" alt="Cake">
+        <div class="info">
+            <h3>অরেঞ্জ কেক</h3>
+            <p class="price">৳ ৭০০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+    <div class="cake-card">
+        <img src="https://i.postimg.cc/T3xWrvYK/FB-IMG-1771128278612.jpg" alt="Cake">
+        <div class="info">
+            <h3>ভ্যানিলা কেক</h3>
+            <p class="price">৳ ৬৫০</p>
+            <a href="https://www.facebook.com/messages/t/61570820366603" class="messenger-btn">অর্ডার দিন</a>
+        </div>
+    </div>
+<script>
+    var modal = document.getElementById("myModal");
+    var modalImg = document.getElementById("img01");
+
+    document.querySelectorAll('.cake-card img').forEach(img => {
+        img.onclick = function(){
+            modal.style.display = "block";
+            modalImg.src = this.src;
+        }
+    });
+
+    document.querySelector(".close").onclick = function() { modal.style.display = "none"; }
+    modal.onclick = function() { modal.style.display = "none"; }
+</script>
+
+</body>
+</html>
